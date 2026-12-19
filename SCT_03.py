@@ -1,43 +1,53 @@
+"""Synthetic two-class SVM exercise using generated feature vectors.
+
+The feature vectors are simulated numeric data, not pixels from real images.
+This script demonstrates classification workflow only.
+"""
 import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn import svm
+from sklearn.datasets import make_classification
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, ConfusionMatrixDisplay
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
 
-#SETUP
-np.random.seed(88) 
-samples = 400
-pixel_data = np.random.rand(samples, 20) 
-# Labels: 0 for CAT, 1 for DOG
-labels = np.array([0]*200 + [1]*200) 
 
-#DATA PARTITIONING
-X_train, X_test, y_train, y_test = train_test_split(pixel_data, labels, test_size=0.2, random_state=42)
+def main():
+    features, labels = make_classification(
+        n_samples=500,
+        n_features=20,
+        n_informative=8,
+        n_redundant=4,
+        n_classes=2,
+        class_sep=1.2,
+        random_state=88,
+    )
+    X_train, X_test, y_train, y_test = train_test_split(
+        features, labels, test_size=0.2, random_state=42, stratify=labels
+    )
 
-#SVM ENGINE
-ImagePro_SVM = svm.SVC(kernel='linear', C=1.0)
-ImagePro_SVM.fit(X_train, y_train)
+    model = make_pipeline(StandardScaler(), SVC(kernel="linear", C=1.0))
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+    accuracy = accuracy_score(y_test, predictions)
 
-#USER-FRIENDLY INTERFACE
-print("\n" + "=" * 45)
-print("IMAGE RECOGNITION SYSTEM")
-print("=" * 45)
+    print("Synthetic two-class SVM demonstration")
+    print(f"Training samples: {len(X_train)}")
+    print(f"Test samples: {len(X_test)}")
+    print(f"Test accuracy: {accuracy:.3f}")
+    print("\nClassification report:")
+    print(classification_report(y_test, predictions, target_names=["Class 0", "Class 1"]))
+    print("Confusion matrix:")
+    print(confusion_matrix(y_test, predictions))
 
-def run_identification():
-    test_img = np.random.rand(1, 20)
-    prediction = ImagePro_SVM.predict(test_img)
-    result = "IDENTIFIED: DOG" if prediction == 1 else "IDENTIFIED: CAT"
-    print(f"RESULT: {result}")
+    ConfusionMatrixDisplay.from_predictions(
+        y_test, predictions, display_labels=["Class 0", "Class 1"]
+    )
+    plt.title("SVM on generated feature data")
+    plt.tight_layout()
+    plt.show()
 
-run_identification()
 
-#PERFORMANCE VISUALIZATION
-final_acc = accuracy_score(y_test, ImagePro_SVM.predict(X_test))
-plt.figure(figsize=(7, 5))
-plt.bar(['SVM Prediction Accuracy'], [final_acc], color='indigo')
-plt.title(f'SVM Image Classifier Accuracy: {final_acc*100:.1f}%')
-plt.ylabel('Confidence Level (0-1)')
-plt.ylim(0, 1.1)
-plt.grid(axis='y', linestyle='--', alpha=0.5)
-plt.show()
+if __name__ == "__main__":
+    main()
