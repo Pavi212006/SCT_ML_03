@@ -1,21 +1,37 @@
+# Cat and Dog Image Classification
 
-## 🐱🐶 Task 03: Image Classification (Supervised Learning)
+This project is an image-classification exercise for distinguishing between cat and dog images using a Support Vector Machine (SVM).
 
-### 📌 Project Overview
-This project involves building a **Support Vector Machine (SVM)** to classify images into two categories: **Cats** and **Dogs**. The model focuses on binary classification using high-dimensional feature vectors to represent image pixel data.
+## Project outline
 
-### 🚀 Key Features
-- **SVM Implementation:** Utilized a **Linear Kernel** to effectively separate image features in a multi-dimensional space.
-- **Feature Extraction:** Simulated image texture and edge features to demonstrate the model's classification logic.
-- **Performance Evaluation:** Includes an automated accuracy scoring system and visualization of the model's confidence levels.
-- **Scalable Logic:** The architecture is designed to handle larger datasets like the Kaggle Cats vs. Dogs collection.
+- Prepare image inputs for classification.
+- Represent images as numerical features.
+- Train an SVM classifier with a linear kernel.
+- Evaluate the classifier using the available test data.
+- Display the results using a plot.
 
-### 🛠️ Tech Stack
-- **Language:** Python 3.10
-- **Algorithm:** Support Vector Machine (Scikit-Learn)
-- **Visualization:** Matplotlib (Accuracy Metrics)
-- **Numerical Processing:** NumPy & Pandas
+## Tools
 
-### 📊 How to Run
-  Run the script:
-   python SCT_03.py
+- Python 3.10
+- scikit-learn
+- NumPy and pandas
+- Matplotlib
+
+## Run
+
+Install the libraries used by the script:
+
+```bash
+python -m pip install scikit-learn numpy pandas matplotlib
+```
+
+Run:
+
+```bash
+python SCT_03.py
+```
+
+## Implementation note
+
+The README should describe the actual feature extraction and dataset used by the code. Any simulated or placeholder features should not be presented as results from a real image dataset. Model performance should be reported only after running the classifier on a clearly separated test set.
+
