@@ -1,37 +1,34 @@
-# Cat and Dog Image Classification
+# SVM Classification with Synthetic Features
 
-This project is an image-classification exercise for distinguishing between cat and dog images using a Support Vector Machine (SVM).
+This project demonstrates a supervised classification workflow using a Support Vector Machine (SVM). It generates a two-class numeric dataset, trains a linear SVM, and evaluates predictions on a held-out test split.
 
-## Project outline
+The generated values are simulated feature vectors. They are not images, pixel data, or samples from a real cats-and-dogs dataset. The class labels are generic and should not be interpreted as animal recognition.
 
-- Prepare image inputs for classification.
-- Represent images as numerical features.
-- Train an SVM classifier with a linear kernel.
-- Evaluate the classifier using the available test data.
-- Display the results using a plot.
+## What the script does
 
-## Tools
+- Generates a reproducible two-class dataset.
+- Splits the data into training and test sets using stratification.
+- Scales features and trains a linear SVM.
+- Prints test accuracy, a classification report, and a confusion matrix.
+- Displays the confusion matrix.
 
-- Python 3.10
+## Requirements
+
+- Python 3.10+
+- NumPy
 - scikit-learn
-- NumPy and pandas
 - Matplotlib
 
-## Run
-
-Install the libraries used by the script:
+Install dependencies:
 
 ```bash
-python -m pip install scikit-learn numpy pandas matplotlib
+python -m pip install numpy scikit-learn matplotlib
 ```
 
-Run:
+## Run
 
 ```bash
 python SCT_03.py
 ```
 
-## Implementation note
-
-The README should describe the actual feature extraction and dataset used by the code. Any simulated or placeholder features should not be presented as results from a real image dataset. Model performance should be reported only after running the classifier on a clearly separated test set.
-
+The reported score measures performance only on the generated synthetic dataset. It is not evidence of image-classification accuracy.
